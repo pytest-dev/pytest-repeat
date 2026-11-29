@@ -65,6 +65,10 @@ can use the :code:`@pytest.mark.repeat(count)` decorator:
    def test_repeat_decorator():
        pass
 
+Tests and function-scoped fixtures can request the :code:`repeat_iteration` fixture
+to include the current iteration in logs or artifact names. It starts at 1,
+matches the iteration displayed in the test ID, and returns 1 for a single run.
+
 If you want to override default tests executions order, you can use :code:`--repeat-scope`
 command line option with one of the next values: :code:`session`,  :code:`module`, :code:`class` or :code:`function` (default).
 It behaves like a scope of the pytest fixture.

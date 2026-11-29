@@ -112,6 +112,21 @@ class TestRepeat:
         ])
         assert result.ret == 0
 
+    def test_repeat_iteration(self, testdir):
+        testdir.makepyfile("""
+            import pytest
+
+            steps = iter([1, 2, 3])
+
+            @pytest.mark.repeat(3)
+            def test_repeated(repeat_iteration):
+                assert repeat_iteration == next(steps)
+
+            def test_single(repeat_iteration):
+                assert repeat_iteration == 1
+        """)
+        testdir.runpytest().assert_outcomes(passed=4)
+
     def test_invalid_option(self, testdir):
         testdir.makepyfile("""
             def test_repeat():

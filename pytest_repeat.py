@@ -51,6 +51,12 @@ def __pytest_repeat_step_number(request):
                     "Please consider raising an issue with your usage.")
 
 
+@pytest.fixture()
+def repeat_iteration(__pytest_repeat_step_number):
+    """Return the one-based iteration number of this test."""
+    return 1 if __pytest_repeat_step_number is None else __pytest_repeat_step_number + 1
+
+
 @pytest.hookimpl(trylast=True)
 def pytest_generate_tests(metafunc):
     count = metafunc.config.option.count
