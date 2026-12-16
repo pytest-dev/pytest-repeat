@@ -88,6 +88,21 @@ For example:
 This will attempt to run test_file.py 1000 times, but will stop as soon as a failure
 occurs.
 
+Avoiding a large pytest cache
+-----------------------------
+
+Each repetition has a distinct test ID. With a large :code:`--count`, pytest can
+store many IDs in :code:`.pytest_cache`, which can slow down later runs. For a
+one-off run that does not need pytest's cache, disable its cache plugin:
+
+.. code-block:: bash
+
+  $ pytest -p no:cacheprovider --count=1000 test_file.py
+
+This prevents the run from updating the pytest cache; it does not remove an
+existing cache. Cache-dependent options such as :code:`--lf` (last failed) are
+not available with the cache plugin disabled.
+
 UnitTest Style Tests
 --------------------
 
