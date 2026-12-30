@@ -112,6 +112,20 @@ class TestRepeat:
         ])
         assert result.ret == 0
 
+    @pytest.mark.parametrize('scope', ['module', 'session'])
+    def test_marker_step_number_with_broader_scope(self, testdir, scope):
+        testdir.makepyfile("""
+            import pytest
+            expected_steps = iter(range(2))
+
+            @pytest.mark.repeat(2)
+            def test_repeat(__pytest_repeat_step_number):
+                assert __pytest_repeat_step_number == next(expected_steps)
+        """)
+        result = testdir.runpytest('--repeat-scope', scope)
+        result.stdout.fnmatch_lines(['*2 passed*'])
+        assert result.ret == 0
+
     def test_invalid_option(self, testdir):
         testdir.makepyfile("""
             def test_repeat():
